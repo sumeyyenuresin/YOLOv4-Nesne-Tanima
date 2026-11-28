@@ -1,0 +1,2 @@
+opencv-python>=4.5.4,<5  # OpenCV 5 Darknet (YOLOv4) modellerini açamıyor
+numpy
