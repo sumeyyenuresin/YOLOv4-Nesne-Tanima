@@ -8,6 +8,7 @@ COCO veri setindeki 80 nesne sınıfını (insan, araba, köpek, bisiklet…) ta
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
 ![YOLOv4](https://img.shields.io/badge/YOLOv4-COCO-00FFFF)
+[![tests](https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima/actions/workflows/tests.yml/badge.svg)](https://github.com/sumeyyenuresin/YOLOv4-Nesne-Tanima/actions/workflows/tests.yml)
 
 ![Tespit örnekleri](assets/demo.jpg)
 
@@ -24,6 +25,18 @@ Sadece hızlı modeli istiyorsan: `python download_models.py --tiny`
 
 > **Not:** OpenCV 5, Darknet modellerini (YOLOv4) okuma desteğini kaldırdı.
 > Bu yüzden `requirements.txt` OpenCV 4 sürümünü kurar.
+
+## 🌐 Web demosu
+
+`app.py`, Gradio ile tarayıcıda çalışan bir arayüz açar: resim yükle, model seç, sonucu ve tespit tablosunu gör.
+
+```bash
+pip install gradio
+python app.py   # http://127.0.0.1:7860
+```
+
+Aynı uygulama Hugging Face Spaces'te de çalışır. `main` dalına her push'ta
+`.github/workflows/deploy-space.yml` demoyu Space'e otomatik gönderir (kurulum için dosyanın başındaki nota bak).
 
 ## ▶️ Kullanım
 
@@ -81,6 +94,17 @@ Tiny model webcam gibi gerçek zamanlı işler için, tam model ise doğruluğun
 | `yolo_detector.py` | Modeli yükleyen, tespit yapan ve kutuları çizen `YoloDetector` sınıfı |
 | `detect.py` | Resim, video ve webcam için komut satırı aracı |
 | `download_models.py` | Model dosyalarını `models/` klasörüne indirir |
+| `app.py` | Gradio web demosu |
+| `tests/` | pytest testleri (GitHub Actions'ta Python 3.10 ve 3.12 ile çalışır) |
+
+## 🧪 Testler
+
+```bash
+pip install pytest
+pytest -v
+```
+
+Testler hızlı olması için YOLOv4-tiny modelini kullanır; model yoksa ilk çalıştırmada indirilir.
 
 ## 📚 Kaynaklar
 
