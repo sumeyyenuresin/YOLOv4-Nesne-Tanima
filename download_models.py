@@ -23,10 +23,11 @@ TINY = {
 }
 
 
-def download(name, url, folder):
+def download(name, url, folder, quiet=False):
     target = folder / name
     if target.exists():
-        print(f"{name} zaten var, atlanıyor.")
+        if not quiet:
+            print(f"{name} zaten var, atlanıyor.")
         return
 
     last = [-1]
@@ -42,6 +43,16 @@ def download(name, url, folder):
     urllib.request.urlretrieve(url, tmp, reporthook=progress)
     tmp.rename(target)
     print(f"\r{name}: indirildi ({target.stat().st_size / 1e6:.1f} MB)")
+
+
+def ensure_models(model="full"):
+    """Downloads the files needed for "full" or "tiny" (if they are missing) and returns the
+    models/ folder. Used by app.py so the demo can start without a manual download step."""
+    folder = Path(__file__).parent / "models"
+    folder.mkdir(exist_ok=True)
+    for name, url in {**COMMON, **(TINY if model == "tiny" else FULL)}.items():
+        download(name, url, folder, quiet=True)
+    return folder
 
 
 def main():
